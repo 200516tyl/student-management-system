@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学生信息管理系统</title>
+  <style>
+    :root {
+      --primary: #9C27B0;    /* 主色调 - 粉紫色 */
+      --secondary: #e14dff;  /* 辅助色 - 紫色 */
+      --accent: #e7bee6;     /* 强调色 - 浅粉紫色 */
+      --text: #2D2727;       /* 正文颜色 */
+      --surface: #f1c8f1;    /* 背景色 - 浅粉紫色 */
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(45deg, var(--surface) 0%, #F5F5F5 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 20px;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary);
+      font-size: 2.8rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 2px;
+    }
+
+.search-box {
+  margin-bottom: 40px;
+  width: 100%; /* 与表格等宽 */
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.search-box .search-form {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  min-width: 0;
+}
+
+.search-box input,
+.search-box button {
+  flex: 1; /* 三者等宽 */
+  min-width: 200px;
+  max-width: 400px;
+  padding: 14px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(255,255,255,0.9);
+  box-sizing: border-box;
+}
+
+.search-box button {
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.search-box button:hover {
+  background: var(--secondary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.2);
+}
+
+/* 表格对齐处理 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 40px 0;
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* 响应式处理 */
+@media (max-width: 1200px) {
+  .search-box input,
+  .search-box button {
+    min-width: 150px;
+  }
+}
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 40px 0;
+      position: relative;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 16px 24px;
+      text-align: left;
+      position: relative;
+    }
+
+    .data-table th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .data-table tr {
+      transition: background 0.2s ease;
+    }
+
+    .data-table tr:nth-child(even) {
+      background: rgba(225, 190, 231, 0.1);
+    }
+
+    .data-table tr:hover {
+      background: rgba(229,190,236,0.2);
+    }
+
+    .action-btns {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .action-btns button {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 180px;
+      justify-content: center;
+    }
+
+    .action-btns button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(156, 39, 176, 0.2);
+    }
+
+    .flash-message {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      padding: 16px 32px;
+      border-radius: 8px;
+      display: none;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    .success {
+      background: rgba(175, 76, 165, 0.9);
+      color: white;
+    }
+
+    .error {
+      background: rgba(205, 68, 255, 0.9);
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px;
+        margin: 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>学生信息管理系统</h1>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-message flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+<div class="search-box">
+  <form method="GET" action="{{ url_for('teacher_index') }}" class="search-form">
+    <input type="text" id="student_name" name="student_name" placeholder="学生姓名">
+    <input type="text" id="student_id" name="student_id" placeholder="学生学号">
+    <button type="submit">立即查询</button>
+  </form>
+</div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>学号</th>
+          <th>姓名</th>
+          <th>班级</th>
+          <th>性别</th>
+          <th>联系方式</th>
+          <th>寝室信息</th>
+          <th>年龄</th>
+          <th>联系地址</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student_score in student_score %}
+        <tr>
+          <td>{{ student_score["student_id"] }}</td>
+          <td>{{ student_score["student_name"]}}</td>
+          <td>{{ student_score["student_class"] }}</td>
+          <td>{{ student_score["gender"] }}</td>
+          <td>{{ student_score["student_phone"] }}</td>
+          <td>{{ student_score["student_bedroom"] }}</td>
+          <td>{{ student_score["student_age"] }}</td>
+          <td>{{ student_score["student_address"] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="action-btns">
+      <a href='{{ url_for("teacher_score") }}'>
+        <button type="button">📝 成绩录入</button>
+      </a>
+      <a href='{{ url_for("teacher_score_register") }}'>
+        <button type="button">🔧 成绩管理</button>
+      </a>
+      <a href='{{ url_for("order") }}'>
+        <button type="button">📊 成绩排序</button>
+      </a>
+    </div>
+  </div>
+</body>
+</html>    

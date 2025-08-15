@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <style>
+        :root {
+            --primary: #9C27B0;
+            --secondary: #ed4dff;
+            --surface: #ffffff;
+            --text: #2D3748;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #F8FAFC;
+        }
+
+        .register-container {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 1rem 2rem rgba(174, 4, 221, 0.31);
+            width: 100%;
+            max-width: 520px;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .register-container:hover {
+            transform: translateY(-2px);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            font-size: 2.4rem;
+            font-weight: 800;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        label {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #967192;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--surface);
+            padding: 0 0.4rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 1.2rem 1.4rem;
+            border: 2px solid var(--border);
+            border-radius: 0.8rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        input:focus, input:valid {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(155, 39, 176, 0.263);
+        }
+
+        input:focus + label, input:valid + label {
+            top: 0;
+            font-size: 0.85rem;
+            color: var(--primary);
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 0.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent 25%,
+                rgba(255,255,255,0.2) 50%,
+                transparent 75%
+            );
+            transition: left 0.6s;
+        }
+
+        button:hover::after {
+            left: 100%;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            color: #937196;
+            font-size: 0.95rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            position: relative;
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 2rem;
+                margin: 1rem;
+                border-radius: 1rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1>注册</h1>
+        
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <input type="text" id="username" name="username" required>
+                <label for="username">用户名</label>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" name="password" required minlength="8">
+                <label for="password">设置密码</label>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" name="email" required>
+                <label for="email">电子邮箱</label>
+            </div>
+
+            <div class="form-group">
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" required>
+                <label for="phone">手机号码</label>
+            </div>
+
+            <button type="submit">
+                <span>立即注册</span>
+            </button>
+        </form>
+
+        <div class="login-link">
+            已有账户？<a href={{ url_for('login') }}>立即登录</a>
+        </div>
+    </div>
+</body>
+</html>
+    

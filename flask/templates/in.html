@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>EduVision | 学生管理系统</title>
+    <style>
+        :root {
+            --primary: #d854f6;
+            --secondary: #f76bfa;
+            --accent: #ec4899;
+            --glass: rgba(255,255,255,0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, 
+                hsl(240, 73%, 97%) 0%, 
+                hsl(251, 86%, 97%) 100%);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle at 75% 25%, 
+                rgba(236,72,153,0.1) 0%, 
+                rgba(99,102,241,0.1) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            animation: particle-flow 20s infinite linear;
+        }
+
+        .card {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            padding: 4rem;
+            background: var(--glass);
+            border-radius: 2rem;
+            box-shadow: 
+                0 32px 64px -16px rgba(99,102,241,0.1),
+                0 0 0 1px rgba(255,255,255,0.4) inset;
+            backdrop-filter: blur(12px);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: card-entrance 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(45deg, 
+                var(--primary) 0%, 
+                var(--secondary) 50%, 
+                var(--accent) 100%);
+            -webkit-mask: 
+                linear-gradient(#000 0 0) content-box, 
+                linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, 
+                var(--primary), 
+                var(--secondary), 
+                var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: #a775a9;
+            font-size: 1.1rem;
+            font-weight: 400;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .module {
+            padding: 2rem;
+            border-radius: 1.5rem;
+            background: rgba(239, 155, 232, 0.6);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px -6px rgba(99,102,241,0.1);
+        }
+
+        .module::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--primary), 
+                var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .module:hover::after {
+            opacity: 1;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 1rem;
+            background: linear-gradient(45deg, 
+                var(--primary), 
+                var(--secondary));
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, 
+                var(--secondary), 
+                var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 8px 16px -4px rgba(99,102,241,0.3);
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes card-entrance {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes particle-flow {
+            0% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(100px,50px) scale(1.2); }
+            66% { transform: translate(-50px,100px) scale(0.8); }
+            100% { transform: translate(0,0) scale(1); }
+        }
+
+        /* 动态粒子 */
+        .particle:nth-child(1) { width: 400px; height: 400px; top: -200px; left: -200px; }
+        .particle:nth-child(2) { width: 300px; height: 300px; bottom: -150px; right: -150px; animation-delay: -5s; }
+    </style>
+</head>
+<body>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="card">
+        <header class="header">
+            <h1 class="title">EduVision</h1>
+            <p class="subtitle">智能化学生成长管理平台</p>
+        </header>
+
+        <div class="dashboard">
+            <div class="module">
+                <h3>📚 学籍管理</h3>
+                <p>全面数字化学生档案管理</p>
+            </div>
+            <div class="module">
+            <a href="{{ url_for('score_chart') }}">
+                <h3>📈 成绩分析</h3>
+                <p>多维度学习数据分析系统</p>
+                </a>
+            </div>
+            <div class="module">
+                <h3>🔐 权限管理</h3>
+                <p>多层级安全访问控制</p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <a href="{{ url_for('login') }}"><button class="btn">立即登录</button></a>
+            <button class="btn">演示预览</button>
+        </nav>
+    </div>
+</body>
+</html>
